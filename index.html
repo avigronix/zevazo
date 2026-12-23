@@ -311,6 +311,9 @@ const load=(s,k,d)=>{try{return JSON.parse(s().getItem(k))??d}catch{return d}}, 
 const L=()=>localStorage, S=()=>sessionStorage;
 /* cart key is "product id|pack name" */
 const find=key=>{const [id,n]=key.split('|'),p=PRODUCTS.find(p=>p.id===id),k=p&&(n?p.packs.find(k=>k.name===n):p.packs[0]);return k?{key:`${id}|${k.name}`,p,k}:null};
+/* Android: open the Amazon app through Amazon's own redirect, so the page shows "Brand: ZEVAZO". No app: normal link. Everywhere else, and inside Facebook/Instagram: normal link. */
+const droid=/Android/.test(navigator.userAgent)&&!/; wv\)|FBA[NV]|Instagram/.test(navigator.userAgent);
+const az=u=>{const m=droid&&/^https:\/\/www\.amazon\.in\/dp\/(\w{10})$/.exec(u);return m?`href="${esc(`intent://www.amazon.in/gp/redirect.html?location=/dp/${m[1]}#Intent;scheme=https;package=in.amazon.mShop.android.shopping;S.browser_fallback_url=${encodeURIComponent(u)};end`)}"`:`href="${esc(u)}" target="_blank" rel="noopener"`};
 const photo=p=>p.images?.length?`<img src="${esc(p.images[0][0])}" alt="" decoding="async">`:'';
 
 /* ---------- page content from products.js ---------- */
@@ -324,7 +327,7 @@ $('grid').innerHTML=PRODUCTS.map((p,n)=>{const m=p.images||[],b=best(p);return `
  <fieldset><legend>Choose a pack</legend><div class="packs">${p.packs.map((k,i)=>`<label><input type="radio" name="pack-${n}" value="${i}" ${i?'':'checked'}><span>${esc(k.name)}<b>${k.price==null?'Ask':rs(k.price)}</b>${k===b?'<small>Best value</small>':''}</span></label>`).join('')}</div></fieldset>
  <div class="cost" aria-live="polite">${cost(p,p.packs[0])}</div>
  <div class="acts">${p.inStock?'<button class="btn o" type="button" data-add>Add to cart</button><button class="btn" type="button" data-now>Order now</button>':'<button class="btn" type="button" disabled style="grid-column:1/-1">Out of stock</button>'}</div><p class="safe">${ico('lock')}No payment is taken on this website</p>
- ${p.amazon?`<a class="az" href="${esc(p.amazon)}" target="_blank" rel="noopener">View on Amazon</a>`:''}
+ ${p.amazon?`<a class="az" ${az(p.amazon)}>View on Amazon</a>`:''}
  <details><summary>Product details</summary><dl>${(p.specs||[]).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></details></div>
 </article>`}).join('');
 {const k=PRODUCTS[0]?.packs[0];if(k?.price!=null)$('heroPrice').textContent=rs(k.price)}
@@ -360,7 +363,7 @@ else $('pl').innerHTML=PLACES.map(([n,u])=>`<li><img src="${esc(u)}" alt="" widt
  /* photos load, and the handle moves once by itself, when the section comes into view */
  const go=()=>{show(0);if(still)return;let t0;const f=t=>{if(used)return;t0??=t;const u=Math.min(1,(t-t0)/1900),v=50+34*Math.sin(u*2*Math.PI);set(v);if(u<1)requestAnimationFrame(f);else set(50)};setTimeout(()=>requestAnimationFrame(f),500)};
  if('IntersectionObserver' in window){const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();go()}},{threshold:.35});o.observe(cm)}else go()}}
-$('azlinks').innerHTML=PRODUCTS.filter(p=>p.amazon).map(p=>`<a href="${esc(p.amazon)}" target="_blank" rel="noopener">${esc(p.name)}${ico('r')}</a>`).join('');
+$('azlinks').innerHTML=PRODUCTS.filter(p=>p.amazon).map(p=>`<a ${az(p.amazon)}>${esc(p.name)}${ico('r')}</a>`).join('');
 const tel='+'+STORE.whatsapp, info=[['GSTIN',STORE.gstin],['Open',STORE.hours]].filter(x=>x[1]);
 $('reach').innerHTML=`<b>${esc(STORE.company)}</b><br>${STORE.address?esc(STORE.address)+'<br>':''}${esc(STORE.city)}<br><a href="tel:${tel}">${esc(STORE.phoneShown)}</a> (${esc(STORE.contactName)})<br><a href="mailto:${esc(STORE.email)}">${esc(STORE.email)}</a>${info.map(([k,v])=>`<br>${k}: ${esc(v)}`).join('')}`;
 $('fshop').innerHTML=PRODUCTS.map(p=>`<li><a href="#${esc(p.id)}">${esc(p.name)}</a></li>`).join('');

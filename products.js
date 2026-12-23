@@ -54,7 +54,7 @@ const PRODUCTS = [
       ["images/eraser-how.webp", "Three steps: wet, squeeze, wipe"]
     ],
     inStock: true,
-    amazon: "https://amzn.in/d/04OKUR5W",
+    amazon: "https://www.amazon.in/dp/B0HW7F14DB",
     summary: "Lifts stains, dirt and scuff marks off everyday surfaces. No detergent needed: wet it, squeeze it, rub.",
     specs: [
       ["Material", "Melamine foam"],
@@ -93,7 +93,7 @@ const PRODUCTS = [
       ["images/mirror-surfaces.webp", "Chart of surfaces the mirror sticks to and does not stick to"]
     ],
     inStock: true,
-    amazon: "https://amzn.in/d/0enjd6yj",
+    amazon: "https://www.amazon.in/dp/B0HTFVJ528",
     summary: "An unframed silver mirror that sticks on without drilling. Light enough for a bedroom, bathroom, dressing area or door.",
     specs: [
       ["Size", "30 × 20 cm, 0.2 cm thick"],

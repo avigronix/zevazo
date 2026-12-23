@@ -1,0 +1,21 @@
+# Mac / Windows system files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+.idea/
+
+# Cloudflare wrangler local cache
+.wrangler/
+node_modules/
+
+# Secrets: kabhi commit mat karna
+.env
+.env.*
+.dev.vars*
+
+# Logs, zip backups, temporary files
+*.log
+*.zip
+*.tmp
